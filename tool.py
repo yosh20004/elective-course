@@ -2,26 +2,28 @@ import requests
 import re
 import time
 
-url = "http://219.216.96.4/eams/stdElectCourse!batchOperator.action?profileId=2552"  # 替换成自己选课页面的url
+url = "http://219.216.96.4/eams/stdElectCourse!batchOperator.action?profileId=2832"  # 替换成自己选课页面的url
 
 time_gap = 0.49  # 请设置大于0.49s的睡眠时间
 
 data = {
+    "ignoreCheckStdConflict": "1", # 本条会导致强制选中有冲突(包括跨校区/时间冲突在内)课程 慎选!!! 若不需 请注释本行
+
     "optype": "true",
-    "operator0": "375184:true:0",  # 课程编号 似乎与前端展示编号没有明显联系 必须在网络活动中获取
-    "lesson0": "375184",
-    "schLessonGroup_375184": "undefined",
-    #"virtualCost": "50"  # 投放的权重值
+    "operator0": "379111:true:0",  # 课程编号 似乎与前端展示编号没有明显联系 必须在网络活动中获取
+    "lesson0": "379111",
+    "schLessonGroup_379111": "undefined"
+    # "virtualCost": "50"  # 投放的权重值
 }
 
 # 进入选课系统后打开f12 选中课程点击选课并找到表单数据
 
 
 cookies = {
-    "semester.id": "72",
-    "JSESSIONID": "ACC0FAD1D914DAB918F8BDF41AE67071.std17",  # 注意这里有两个JSESSIONID，通常应该使用最新的一个
-    "SERVERNAME": "xk3",
-    "GSESSIONID": "ACC0FAD1D914DAB918F8BDF41AE67071.std17"
+    "semester.id": "110",
+    "JSESSIONID": "39677F542CA6B249E514B67FDDF0F002.std14",  # 注意这里有两个JSESSIONID，通常应该使用最新的一个
+    "SERVERNAME": "xk2",
+    "GSESSIONID": "39677F542CA6B249E514B67FDDF0F002.std14"
 }
 
 # 进入教务系统后打开f12 在 '我的' 栏中切换 找到dataquery等任意表头中含有cookie的网络活动 记录cookie并以以上格式填写
