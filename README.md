@@ -1,3 +1,5 @@
+
+
 # NEU 抢课工具
 
 ### Requirements
@@ -14,7 +16,7 @@
 
 ### START
 - Update the cookie in *cookies* and id in *data* values in tool.py
-- Ensure everything is correct then starting to run tool.py
+- Ensure everything is correct, then run `python tool.py`
 
 ### Todo
 - [ ] A easier way to change *data* and *cookie*
